@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Love Letter to BOY STORY</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f8fc;
+    --surface: #ffffff;
+    --surface2: #eef3f9;
+    --border: #d8e6f2;
+    --accent: #4a8fbf;
+    --accent-soft: #a8cde8;
+    --accent-pale: #ddeef8;
+    --pink: #e8a0b8;
+    --pink-pale: #fce8f0;
+    --text: #1a2a3a;
+    --muted: #7a96aa;
+    --light: #b0c8dc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── LANGUAGE SWITCHER ── */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px 28px;
+    background: rgba(245,248,252,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .lang-btn {
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+  }
+
+  .blob-1 { width: 500px; height: 500px; background: #c8dff0; top: -100px; right: -100px; }
+  .blob-2 { width: 350px; height: 350px; background: #f0d0e0; bottom: -80px; left: -80px; }
+  .blob-3 { width: 250px; height: 250px; background: #d8eef8; top: 50%; left: 20%; }
+
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-hanzi {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 14px;
+    letter-spacing: 8px;
+    color: var(--light);
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #3a7faf; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(74,143,191,0.25); }
+
+  .btn-ghost {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); background: var(--accent-pale); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--light), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── COUNTER SECTION ── */
+  .counter-section {
+    padding: 80px 24px;
+    text-align: center;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .counter-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .counter-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 12vw, 120px);
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .counter-target {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .progress-track {
+    max-width: 400px;
+    margin: 0 auto 12px;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+    border-radius: 100px;
+    width: 0%;
+    transition: width 2s ease;
+  }
+
+  .progress-pct {
+    font-size: 11px;
+    color: var(--light);
+    letter-spacing: 1px;
+  }
+
+  /* ── WHY SECTION ── */
+  .section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--accent-soft);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .section-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #3a5570;
+    font-weight: 300;
+  }
+
+  .section-body p { margin-bottom: 16px; }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* ── WHAT WE NEED ── */
+  .needs-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 24px;
+  }
+
+  .needs-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .needs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .need-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: all 0.25s ease;
+  }
+
+  .need-card:hover { border-color: var(--accent-soft); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,143,191,0.08); }
+
+  .need-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .need-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .need-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .optional-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: var(--accent-pale);
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  /* ── TIMELINE TEASER ── */
+  .timeline-section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .timeline-items {
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .timeline-items::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent-soft), transparent);
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .tl-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    z-index: 1;
+  }
+
+  .tl-content {}
+  .tl-year { font-size: 10px; letter-spacing: 2px; color: var(--light); margin-bottom: 4px; }
+  .tl-text { font-size: 14px; color: #3a5570; line-height: 1.6; }
+  .tl-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    background: linear-gradient(135deg, #e8f3fa 0%, #fce8f2 100%);
+    padding: 100px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-inner { max-width: 600px; margin: 0 auto; }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cta-title em { font-style: italic; color: var(--accent); }
+
+  .cta-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner { max-width: 780px; margin: 0 auto; }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .footer-dates { font-size: 11px; letter-spacing: 2px; color: var(--light); margin-bottom: 16px; }
+  .footer-note { font-size: 11px; color: var(--light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .needs-grid { grid-template-columns: 1fr 1fr; }
+    .hero-cta { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-ghost { width: 100%; max-width: 280px; text-align: center; }
+  }
+
+  @media (max-width: 400px) {
+    .needs-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('zh')">中文</button>
+  <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+  <button class="lang-btn" onclick="setLang('id')">ID</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <p class="hero-label" data-i18n="hero_label">Fan Tribute Project · Anniversary 8th</p>
+  <p class="hero-hanzi">男孩的故事</p>
+  <h1 class="hero-title">A Love Letter<br>to <em>BOY STORY</em></h1>
+  <p class="hero-subtitle" data-i18n="hero_sub">a tribute from every BOSS who was there</p>
+
+  <div class="hero-cta">
+    <a href="#contribute" class="btn-primary" data-i18n="hero_btn1">I want to contribute</a>
+    <a href="#why" class="btn-ghost" data-i18n="hero_btn2">Learn more</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span data-i18n="scroll">scroll</span>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section">
+  <p class="counter-label" data-i18n="counter_label">BOSS voices collected so far</p>
+  <div class="counter-number" id="counter">0</div>
+  <p class="counter-target" data-i18n="counter_target">of 1,000 BOSS · from around the world</p>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <p class="progress-pct" id="progress-pct">0%</p>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section">
+  <div class="reveal">
+    <p class="section-tag" data-i18n="why_tag">Why this project</p>
+    <h2 class="section-title" data-i18n="why_title">Because they deserve<br>to know <em>we were here.</em></h2>
+    <div class="section-body" data-i18n="why_body">
+      <p>BOY STORY debuted on September 21, 2018 — six boys from China, some as young as 12 years old, carrying a dream bigger than themselves. We watched them grow up through screens: through every music video, every live, every small moment they shared with us.</p>
+      <p>They have been through more than most people their age. Pressure, hiatus, uncertainty. And now, one by one, they're stepping into new chapters — as young men finally living life on their own terms.</p>
+      <p>Before this chapter fully closes, we want to give them something. Not a farewell — but a <em>thank you.</em> A proof that across every country, every timezone, every language barrier — there were BOSS who saw them. Who stayed. Who cared.</p>
+      <p>This website is that proof.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE NEED -->
+<section id="contribute" class="needs-section">
+  <div class="needs-inner">
+    <div class="reveal">
+      <p class="section-tag" data-i18n="needs_tag">What we need from you</p>
+      <h2 class="section-title" data-i18n="needs_title">Your story.<br>Your <em>moment.</em></h2>
+      <p class="section-body" data-i18n="needs_intro">No technical skill needed. No perfect words needed. Just you, and whatever BOY STORY meant to you.</p>
+    </div>
+
+    <div class="needs-grid">
+      <div class="need-card reveal">
+        <div class="need-icon">✍️</div>
+        <div class="need-title" data-i18n="need1_title">Your Story</div>
+        <div class="need-desc" data-i18n="need1_desc">When and how did you first find BOY STORY? What made you stay?</div>
+      </div>
+      <div class="need-card reveal">
+        <div class="need-icon">💙</div>
+        <div class="need-title" data-i18n="need2_title">A Message</div>
+        <div class="need-desc" data-i18n="need2_desc">What do you want to say to the members — or to one of them specifically?</div>
+      </div>
+      <div class="need-card reveal">
+        <div class="need-icon">⭐</div>
+        <div class="need-title" data-i18n="need3_title">A Favorite Moment</div>
+        <div class="need-desc" data-i18n="need3_desc">A song, a performance, a tiny detail you'll never forget. What's yours?</div>
+      </div>
+      <div class="need-card reveal">
+        <div class="need-icon">🖼️</div>
+        <div class="need-title" data-i18n="need4_title">A Photo</div>
+        <div class="need-desc" data-i18n="need4_desc">A screenshot, a fanart, anything that holds a memory for you.</div>
+        <span class="optional-tag" data-i18n="optional">optional</span>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;" class="reveal">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSce4m9bx-6uWNgZgJdXSRfNfO-VCf3ow0at32pfKRsAcCntwQ/viewform?usp=publish-editor" target="_blank" class="btn-primary" data-i18n="contribute_btn">Send my contribution →</a>
+      <p style="margin-top:14px; font-size:11px; color:var(--light);" data-i18n="contribute_note">Free. No account needed. All languages welcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE TEASER -->
+<section class="timeline-section">
+  <div class="reveal">
+    <p class="section-tag" data-i18n="tl_tag">Their journey</p>
+    <h2 class="section-title" data-i18n="tl_title">From six boys<br>to <em>their own story.</em></h2>
+  </div>
+
+  <div class="timeline-items">
+    <div class="tl-item reveal">
+      <div class="tl-dot">17</div>
+      <div class="tl-content">
+        <div class="tl-year">2017</div>
+        <div class="tl-text" data-i18n="tl1"><strong>Pre-debut begins.</strong> J.Y. Park forms the group after global auditions. Their first single "How Old R U" is released, and six boys step into the spotlight for the first time.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">18</div>
+      <div class="tl-content">
+        <div class="tl-year">2018</div>
+        <div class="tl-text" data-i18n="tl2"><strong>Official debut.</strong> September 21, 2018. Mini album "Enough." The youngest members are just 12 years old. BOSS is born.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">23</div>
+      <div class="tl-content">
+        <div class="tl-year">2023</div>
+        <div class="tl-text" data-i18n="tl3"><strong>Korean debut.</strong> August 1, 2023. "Z.I.P" marks their first official Korean release — the boys have grown, and so have we.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">25</div>
+      <div class="tl-content">
+        <div class="tl-year">2025</div>
+        <div class="tl-text" data-i18n="tl4"><strong>Hiatus announced.</strong> One by one, they pause. New chapters begin — college, survival shows, new groups. They are finally living as the young men they've become.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">💙</div>
+      <div class="tl-content">
+        <div class="tl-year">2026</div>
+        <div class="tl-text" data-i18n="tl5"><strong>This website.</strong> A love letter from every BOSS who was there — collected, preserved, and given to them on their 8th anniversary. September 21, 2026.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title" data-i18n="cta_title">You were there.<br><em>Tell them.</em></h2>
+    <p class="cta-sub" data-i18n="cta_sub">It takes less than 5 minutes. Your words will be part of something that lives beyond this moment — a gift they can return to, whenever they need to remember they were loved.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSce4m9bx-6uWNgZgJdXSRfNfO-VCf3ow0at32pfKRsAcCntwQ/viewform?usp=publish-editor" target="_blank" class="btn-primary" data-i18n="cta_btn">Add my voice to the tribute →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-name">BOY STORY · 男孩的故事</p>
+    <p class="footer-dates">September 21, 2018 — always</p>
+    <p class="footer-note" data-i18n="footer_note">Made with love by a BOSS, for every BOSS, for them. · Launch: 21 September 2026</p>
+  </div>
+</footer>
+
+<script>
+// ── TRANSLATIONS ──
+const i18n = {
+  en: {
+    hero_label: "Fan Tribute Project · Anniversary 8th",
+    hero_sub: "a tribute from every BOSS who was there",
+    hero_btn1: "I want to contribute",
+    hero_btn2: "Learn more",
+    scroll: "scroll",
+    counter_label: "BOSS voices collected so far",
+    counter_target: "of 1,000 BOSS · from around the world",
+    why_tag: "Why this project",
+    why_title: "Because they deserve<br>to know <em>we were here.</em>",
+    why_body: `<p>BOY STORY debuted on September 21, 2018 — six boys from China, some as young as 12 years old, carrying a dream bigger than themselves. We watched them grow up through screens: through every music video, every live, every small moment they shared with us.</p>
+    <p>They have been through more than most people their age. Pressure, hiatus, uncertainty. And now, one by one, they're stepping into new chapters — as young men finally living life on their own terms.</p>
+    <p>Before this chapter fully closes, we want to give them something. Not a farewell — but a <em>thank you.</em> A proof that across every country, every timezone, every language barrier — there were BOSS who saw them. Who stayed. Who cared.</p>
+    <p>This website is that proof.</p>`,
+    needs_tag: "What we need from you",
+    needs_title: "Your story.<br>Your <em>moment.</em>",
+    needs_intro: "No technical skill needed. No perfect words needed. Just you, and whatever BOY STORY meant to you.",
+    need1_title: "Your Story",
+    need1_desc: "When and how did you first find BOY STORY? What made you stay?",
+    need2_title: "A Message",
+    need2_desc: "What do you want to say to the members — or to one of them specifically?",
+    need3_title: "A Favorite Moment",
+    need3_desc: "A song, a performance, a tiny detail you'll never forget. What's yours?",
+    need4_title: "A Photo",
+    need4_desc: "A screenshot, a fanart, anything that holds a memory for you.",
+    optional: "optional",
+    contribute_btn: "Send my contribution →",
+    contribute_note: "Free. No account needed. All languages welcome.",
+    tl_tag: "Their journey",
+    tl_title: "From six boys<br>to <em>their own story.</em>",
+    tl1: "<strong>Pre-debut begins.</strong> J.Y. Park forms the group after global auditions. Their first single \"How Old R U\" is released, and six boys step into the spotlight for the first time.",
+    tl2: "<strong>Official debut.</strong> September 21, 2018. Mini album \"Enough.\" The youngest members are just 12 years old. BOSS is born.",
+    tl3: "<strong>Korean debut.</strong> August 1, 2023. \"Z.I.P\" marks their first official Korean release — the boys have grown, and so have we.",
+    tl4: "<strong>Hiatus announced.</strong> One by one, they pause. New chapters begin — college, survival shows, new groups. They are finally living as the young men they've become.",
+    tl5: "<strong>This website.</strong> A love letter from every BOSS who was there — collected, preserved, and given to them on their 8th anniversary. September 21, 2026.",
+    cta_title: "You were there.<br><em>Tell them.</em>",
+    cta_sub: "It takes less than 5 minutes. Your words will be part of something that lives beyond this moment — a gift they can return to, whenever they need to remember they were loved.",
+    cta_btn: "Add my voice to the tribute →",
+    footer_note: "Made with love by a BOSS, for every BOSS, for them. · Launch: 21 September 2026"
+  },
+  zh: {
+    hero_label: "粉丝致敬项目 · 8周年纪念",
+    hero_sub: "来自每一位一直在场的BOSS的心意",
+    hero_btn1: "我想参与",
+    hero_btn2: "了解更多",
+    scroll: "向下滑动",
+    counter_label: "已收集的BOSS心声",
+    counter_target: "目标：来自全球的1,000位BOSS",
+    why_tag: "为什么做这个项目",
+    why_title: "因为他们值得知道<br><em>我们一直在。</em>",
+    why_body: `<p>BOY STORY于2018年9月21日正式出道——六个来自中国的男孩，最小的只有12岁，带着比自己更大的梦想。我们透过屏幕看着他们成长：每一个MV、每一次直播、每一个他们与我们分享的小瞬间。</p>
+    <p>他们经历的，比同龄人多太多。压力、暂停、不确定。而现在，他们一个接一个地走向新的篇章——作为终于能按自己意愿生活的年轻人。</p>
+    <p>在这一章彻底翻篇之前，我们想给他们一些东西。不是告别——而是一声<em>谢谢。</em>证明在每一个国家、每一个时区、每一道语言的壁障后——都有BOSS看见了他们。留下来了。在乎他们。</p>
+    <p>这个网站，就是那份证明。</p>`,
+    needs_tag: "我们需要你的",
+    needs_title: "你的故事。<br>你的<em>瞬间。</em>",
+    needs_intro: "不需要技术技能，不需要完美的文字。只需要你，以及BOY STORY对你意味着什么。",
+    need1_title: "你的故事",
+    need1_desc: "你是什么时候、怎么认识BOY STORY的？是什么让你留下来？",
+    need2_title: "一句话",
+    need2_desc: "你想对成员们说什么——或者对其中某一个人说什么？",
+    need3_title: "最难忘的瞬间",
+    need3_desc: "一首歌、一场表演、一个你永远不会忘记的细节。你的是什么？",
+    need4_title: "一张照片",
+    need4_desc: "截图、同人画，任何承载着记忆的东西。",
+    optional: "选填",
+    contribute_btn: "提交我的心声 →",
+    contribute_note: "完全免费。无需账号。欢迎所有语言。",
+    tl_tag: "他们的旅程",
+    tl_title: "从六个男孩<br>到<em>属于他们自己的故事。</em>",
+    tl1: "<strong>预出道开始。</strong> 朴振英先生在全球海选后组建了这支队伍。第一支单曲《How Old R U》发布，六个男孩第一次走进聚光灯下。",
+    tl2: "<strong>正式出道。</strong> 2018年9月21日，迷你专辑《Enough》。最小的成员才12岁。BOSS诞生了。",
+    tl3: "<strong>韩国出道。</strong> 2023年8月1日，《Z.I.P》是他们首支正式韩语作品——男孩们长大了，我们也是。",
+    tl4: "<strong>宣布休止。</strong> 他们一个接一个地暂停。新的篇章开始了——大学、选秀节目、新的组合。他们终于以长大的样子生活着。",
+    tl5: "<strong>这个网站。</strong> 来自每一位在场的BOSS的情书——被收集、被珍藏，在8周年纪念日送给他们。2026年9月21日。",
+    cta_title: "你曾经在那里。<br><em>告诉他们。</em>",
+    cta_sub: "只需不到5分钟。你的文字将成为超越这一刻而存在的东西——一份他们可以回味的礼物，每当他们需要记起自己被爱着的时候。",
+    cta_btn: "加入致敬 →",
+    footer_note: "由一位BOSS用爱制作，献给每一位BOSS，献给他们。· 上线日期：2026年9月21日"
+  },
+  ko: {
+    hero_label: "팬 트리뷰트 프로젝트 · 8주년",
+    hero_sub: "함께했던 모든 BOSS로부터의 마음",
+    hero_btn1: "참여하고 싶어요",
+    hero_btn2: "더 알아보기",
+    scroll: "스크롤",
+    counter_label: "지금까지 모인 BOSS의 목소리",
+    counter_target: "목표: 전 세계 1,000명의 BOSS",
+    why_tag: "왜 이 프로젝트인가",
+    why_title: "우리가 여기 있었다는 걸<br><em>그들이 알아야 하기 때문에.</em>",
+    why_body: `<p>BOY STORY는 2018년 9월 21일에 데뷔했습니다 — 중국 출신의 여섯 소년들, 가장 어린 멤버는 겨우 12살이었습니다. 우리는 화면을 통해 그들이 성장하는 것을 지켜봤습니다: 모든 뮤직비디오, 모든 라이브, 그들이 우리와 나눈 작은 순간들을 통해.</p>
+    <p>그들은 같은 나이의 누구보다 많은 것을 겪었습니다. 압박, 활동 중단, 불확실성. 그리고 이제 한 명씩, 새로운 챕터로 나아가고 있습니다 — 마침내 자신이 원하는 삶을 살아가는 청년들로.</p>
+    <p>이 챕터가 완전히 닫히기 전에, 우리는 그들에게 무언가를 주고 싶습니다. 작별 인사가 아니라 — <em>감사 인사.</em> 모든 나라, 모든 시간대, 모든 언어의 장벽 너머에 — 그들을 본 BOSS가 있었다는 증명.</p>
+    <p>이 웹사이트가 그 증명입니다.</p>`,
+    needs_tag: "우리에게 필요한 것",
+    needs_title: "당신의 이야기.<br>당신의 <em>순간.</em>",
+    needs_intro: "기술적인 능력은 필요 없습니다. 완벽한 단어도 필요 없습니다. 그저 당신과, BOY STORY가 당신에게 의미했던 것만 있으면 됩니다.",
+    need1_title: "당신의 이야기",
+    need1_desc: "언제, 어떻게 BOY STORY를 알게 되었나요? 무엇이 당신을 머물게 했나요?",
+    need2_title: "메시지",
+    need2_desc: "멤버들에게 — 혹은 그 중 한 명에게 특별히 — 하고 싶은 말이 있나요?",
+    need3_title: "가장 좋아하는 순간",
+    need3_desc: "노래, 퍼포먼스, 절대 잊지 못할 작은 디테일. 당신의 것은 무엇인가요?",
+    need4_title: "사진",
+    need4_desc: "스크린샷, 팬아트, 추억이 담긴 무엇이든.",
+    optional: "선택사항",
+    contribute_btn: "내 마음 전하기 →",
+    contribute_note: "무료. 계정 불필요. 모든 언어 환영.",
+    tl_tag: "그들의 여정",
+    tl_title: "여섯 소년에서<br><em>그들만의 이야기로.</em>",
+    tl1: "<strong>프리데뷔 시작.</strong> 박진영 대표가 글로벌 오디션 후 그룹을 결성했습니다. 첫 싱글 \"How Old R U\"가 발매되며 여섯 소년이 처음으로 스포트라이트 아래 섰습니다.",
+    tl2: "<strong>공식 데뷔.</strong> 2018년 9월 21일. 미니앨범 \"Enough.\" 막내 멤버는 겨우 12살. BOSS가 탄생했습니다.",
+    tl3: "<strong>한국 데뷔.</strong> 2023년 8월 1일. \"Z.I.P\"은 그들의 첫 공식 한국어 발매 — 소년들도, 우리도 성장했습니다.",
+    tl4: "<strong>활동 중단 발표.</strong> 한 명씩, 그들은 멈춥니다. 새로운 챕터가 시작됩니다 — 대학, 서바이벌 프로그램, 새로운 그룹. 그들은 마침내 성장한 청년으로 살아가고 있습니다.",
+    tl5: "<strong>이 웹사이트.</strong> 함께했던 모든 BOSS로부터의 러브레터 — 수집되고, 보존되어, 8주년 기념일에 그들에게 전달됩니다. 2026년 9월 21일.",
+    cta_title: "당신은 그곳에 있었습니다.<br><em>그들에게 말해주세요.</em>",
+    cta_sub: "5분도 채 걸리지 않습니다. 당신의 말은 이 순간을 넘어 존재하는 무언가의 일부가 될 것입니다 — 그들이 사랑받았다는 것을 기억해야 할 때마다 돌아올 수 있는 선물.",
+    cta_btn: "트리뷰트에 내 목소리 더하기 →",
+    footer_note: "한 BOSS가 사랑을 담아 만들었습니다, 모든 BOSS를 위해, 그들을 위해. · 공개일: 2026년 9월 21일"
+  },
+  id: {
+    hero_label: "Proyek Tribute Fan · Ulang Tahun ke-8",
+    hero_sub: "sebuah persembahan dari setiap BOSS yang selalu ada",
+    hero_btn1: "Aku mau ikut",
+    hero_btn2: "Pelajari lebih lanjut",
+    scroll: "gulir ke bawah",
+    counter_label: "suara BOSS yang sudah terkumpul",
+    counter_target: "dari target 1.000 BOSS · dari seluruh dunia",
+    why_tag: "Kenapa proyek ini",
+    why_title: "Karena mereka berhak tahu<br><em>kita selalu ada.</em>",
+    why_body: `<p>BOY STORY debut pada 21 September 2018 — enam bocah dari China, yang termuda baru berusia 12 tahun, membawa mimpi yang lebih besar dari diri mereka sendiri. Kita menonton mereka tumbuh lewat layar: dari setiap MV, setiap live, setiap momen kecil yang mereka bagikan bersama kita.</p>
+    <p>Mereka menanggung lebih banyak dari kebanyakan orang seusia mereka. Tekanan, hiatus, ketidakpastian. Dan sekarang, satu per satu, mereka melangkah ke babak baru — sebagai pemuda yang akhirnya hidup sesuai keinginan mereka sendiri.</p>
+    <p>Sebelum babak ini benar-benar tertutup, kita ingin memberi mereka sesuatu. Bukan perpisahan — tapi sebuah <em>terima kasih.</em> Bukti bahwa di setiap negara, setiap zona waktu, setiap batas bahasa — ada BOSS yang melihat mereka. Yang bertahan. Yang peduli.</p>
+    <p>Website ini adalah bukti itu.</p>`,
+    needs_tag: "Yang kami butuhkan dari kamu",
+    needs_title: "Ceritamu.<br><em>Momenmu.</em>",
+    needs_intro: "Tidak perlu keahlian teknis. Tidak perlu kata-kata yang sempurna. Cukup kamu, dan apapun yang BOY STORY berarti bagimu.",
+    need1_title: "Ceritamu",
+    need1_desc: "Kapan dan bagaimana kamu pertama kali kenal BOY STORY? Apa yang membuatmu bertahan?",
+    need2_title: "Pesan",
+    need2_desc: "Apa yang ingin kamu sampaikan ke para member — atau ke salah satu dari mereka secara khusus?",
+    need3_title: "Momen Favorit",
+    need3_desc: "Sebuah lagu, penampilan, atau detail kecil yang tak akan pernah kamu lupakan. Milikmu apa?",
+    need4_title: "Sebuah Foto",
+    need4_desc: "Screenshot, fanart, apapun yang menyimpan kenangan bagimu.",
+    optional: "opsional",
+    contribute_btn: "Kirim kontribusiku →",
+    contribute_note: "Gratis. Tanpa perlu akun. Semua bahasa disambut.",
+    tl_tag: "Perjalanan mereka",
+    tl_title: "Dari enam bocah<br>hingga <em>cerita mereka sendiri.</em>",
+    tl1: "<strong>Pre-debut dimulai.</strong> J.Y. Park membentuk grup setelah audisi global. Single pertama \"How Old R U\" dirilis, dan enam bocah untuk pertama kalinya berdiri di bawah sorotan lampu.",
+    tl2: "<strong>Debut resmi.</strong> 21 September 2018. Mini album \"Enough.\" Member termuda baru berusia 12 tahun. BOSS lahir.",
+    tl3: "<strong>Debut Korea.</strong> 1 Agustus 2023. \"Z.I.P\" menandai rilis Korea resmi pertama mereka — para bocah sudah tumbuh, begitu pula kita.",
+    tl4: "<strong>Hiatus diumumkan.</strong> Satu per satu, mereka berhenti sejenak. Babak baru dimulai — kuliah, survival show, grup baru. Mereka akhirnya hidup sebagai pemuda yang telah mereka jadi.",
+    tl5: "<strong>Website ini.</strong> Surat cinta dari setiap BOSS yang selalu ada — dikumpulkan, dijaga, dan diberikan kepada mereka di ulang tahun ke-8 mereka. 21 September 2026.",
+    cta_title: "Kamu ada di sana.<br><em>Beritahu mereka.</em>",
+    cta_sub: "Hanya butuh kurang dari 5 menit. Kata-katamu akan menjadi bagian dari sesuatu yang hidup melampaui momen ini — sebuah hadiah yang bisa mereka kembali ke sana, kapanpun mereka perlu mengingat bahwa mereka dicintai.",
+    cta_btn: "Tambahkan suaraku ke tribute →",
+    footer_note: "Dibuat dengan cinta oleh seorang BOSS, untuk setiap BOSS, untuk mereka. · Tayang: 21 September 2026"
+  }
+};
+
+let currentLang = 'en';
+let currentCount = 0;
+const targetCount = 47; // Update this as contributions come in
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[onclick="setLang('${lang}')"]`).classList.add('active');
+
+  const t = i18n[lang];
+
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+  });
+
+  // Font for CJK
+  if (lang === 'zh') {
+    document.body.style.fontFamily = "'Noto Sans SC', 'DM Sans', sans-serif";
+  } else if (lang === 'ko') {
+    document.body.style.fontFamily = "'Noto Sans KR', 'DM Sans', sans-serif";
+  } else {
+    document.body.style.fontFamily = "'DM Sans', sans-serif";
+  }
+}
+
+// Animated counter
+function animateCounter(target) {
+  let current = 0;
+  const duration = 2000;
+  const step = target / (duration / 16);
+  const el = document.getElementById('counter');
+  const fillEl = document.getElementById('progress-fill');
+  const pctEl = document.getElementById('progress-pct');
+
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString();
+    const pct = (current / 1000 * 100).toFixed(1);
+    fillEl.style.width = pct + '%';
+    pctEl.textContent = pct + '%';
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.closest('.counter-section')) {
+        animateCounter(targetCount);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Also trigger counter when counter section enters view
+const counterSection = document.querySelector('.counter-section');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(targetCount);
+      counterObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+counterObserver.observe(counterSection);
+</script>
+</body>
+</html>
